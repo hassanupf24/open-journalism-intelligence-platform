@@ -1,0 +1,41 @@
+agent_name: misinformation_tracker
+version: "1.0.0"
+description: "Track misinformation narratives, mutations, and amplification patterns"
+
+log_level: INFO
+
+# Claim clustering
+clustering:
+  similarity_threshold: 0.80
+  min_cluster_size: 2
+  max_clusters: 100
+
+# Spread analysis
+spread_analysis:
+  velocity_window_hours: 24
+  platform_weights:
+    social_media: 0.4
+    news_sites: 0.3
+    forums: 0.2
+    blogs: 0.1
+
+# Mutation detection
+mutation_detection:
+  semantic_threshold: 0.70
+  track_keyword_drift: true
+  track_entity_substitution: true
+
+# Alerting
+alerts:
+  high_velocity_threshold: 10
+  rapid_mutation_threshold: 5
+  cross_platform_threshold: 3
+
+# Output settings
+output:
+  include_timeline: true
+  include_network_graph: true
+  include_evidence_links: true
+
+# Storage
+storage_path: "./data/misinformation_tracker"

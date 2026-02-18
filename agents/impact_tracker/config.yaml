@@ -1,0 +1,31 @@
+agent_name: impact_tracker
+version: "1.0.0"
+description: "Measure and track the real-world impact of investigative journalism"
+
+log_level: INFO
+
+tracking:
+  check_interval_hours: 24
+  max_stories_tracked: 500
+  lookback_months: 12
+
+impact_scoring:
+  weights:
+    policy_change: 1.0
+    investigation_launched: 0.9
+    resignation: 0.8
+    legal_action: 0.8
+    reform: 0.7
+    public_awareness: 0.5
+    correction: 0.4
+
+verification:
+  require_evidence_urls: true
+  min_attribution_confidence: 0.5
+
+output:
+  include_timeline: true
+  include_evidence_links: true
+  include_portfolio_summary: true
+
+storage_path: "./data/impact_tracker"

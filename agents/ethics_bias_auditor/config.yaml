@@ -1,0 +1,46 @@
+agent_name: ethics_bias_auditor
+version: "1.0.0"
+description: "Audit content for bias, ethical issues, and sourcing gaps"
+
+log_level: INFO
+
+# Language analysis
+language:
+  loaded_terms:
+    - "allegedly"
+    - "claims"
+    - "admits"
+    - "slammed"
+    - "blasted"
+    - "controversial"
+    - "radical"
+    - "extreme"
+    - "regime"
+    - "scheme"
+  sensational_patterns:
+    - "shocking"
+    - "explosive"
+    - "bombshell"
+    - "jaw-dropping"
+    - "unprecedented"
+
+# Source diversity thresholds
+sourcing:
+  min_sources: 2
+  ideal_sources: 5
+  require_opposing_perspectives: true
+
+# Scoring weights
+scoring:
+  source_diversity: 0.30
+  perspective_balance: 0.25
+  language_neutrality: 0.25
+  stakeholder_representation: 0.20
+
+# Output
+output:
+  include_evidence: true
+  include_suggestions: true
+  max_issues_displayed: 20
+
+storage_path: "./data/ethics_bias_auditor"

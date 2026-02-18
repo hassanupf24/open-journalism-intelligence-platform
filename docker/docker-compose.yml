@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  ojip:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ../data:/app/data
+      - ..:/app:ro
+    environment:
+      - PYTHONPATH=/app
+      - LOG_LEVEL=INFO
+    ports:
+      - "8000:8000"
+    command: python -m pytest tests/ -v
+
+  # Optional: PostgreSQL for persistent storage
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: ojip
+      POSTGRES_USER: ojip
+      POSTGRES_PASSWORD: ojip_dev_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  # Optional: Redis for caching
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data:

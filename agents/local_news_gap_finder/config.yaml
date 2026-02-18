@@ -1,0 +1,36 @@
+agent_name: local_news_gap_finder
+version: "1.0.0"
+description: "Identify underreported areas using public data and topic modeling"
+
+log_level: INFO
+
+data_sources:
+  - census_data
+  - public_meeting_records
+  - local_government_data
+
+analysis:
+  gap_types:
+    - education
+    - healthcare
+    - environment
+    - infrastructure
+    - government
+    - economy
+    - public_safety
+    - housing
+  min_severity_threshold: 0.3
+  population_weight: 0.30
+  issue_count_weight: 0.30
+  coverage_deficit_weight: 0.40
+
+geospatial:
+  enable_mapping: true
+  clustering_radius_km: 10
+
+output:
+  include_maps: true
+  include_story_ideas: true
+  max_gaps_per_region: 20
+
+storage_path: "./data/local_news_gap_finder"

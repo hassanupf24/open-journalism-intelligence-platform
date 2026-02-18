@@ -1,0 +1,32 @@
+agent_name: story_angle_generator
+version: "1.0.0"
+description: "Generate fresh, data-driven story angles for journalists"
+
+log_level: INFO
+
+generation:
+  default_count: 5
+  max_angles: 20
+  angle_types:
+    - investigative
+    - data_driven
+    - human_interest
+    - accountability
+    - explainer
+    - follow_up
+
+scoring:
+  uniqueness_weight: 0.40
+  data_availability_weight: 0.30
+  timeliness_weight: 0.30
+
+templates:
+  enable_template_mode: true
+  allow_custom_templates: true
+
+output:
+  include_key_questions: true
+  include_source_suggestions: true
+  include_data_hooks: true
+
+storage_path: "./data/story_angle_generator"

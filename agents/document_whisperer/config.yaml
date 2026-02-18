@@ -1,0 +1,47 @@
+agent_name: document_whisperer
+version: "1.0.0"
+description: "Analyze documents for investigative journalism with entity extraction and anomaly detection"
+
+log_level: INFO
+
+# Supported document types
+supported_types:
+  - pdf
+  - image
+  - word
+  - text
+
+# Processing settings
+processing:
+  max_file_size_mb: 50
+  chunk_size_words: 500
+  overlap_words: 50
+  strip_metadata_by_default: true
+
+# Entity extraction
+entity_extraction:
+  min_confidence: 0.5
+  entity_types:
+    - PERSON
+    - ORG
+    - GPE
+    - MONEY
+    - DATE
+    - LAW
+
+# Anomaly detection thresholds
+anomaly_detection:
+  date_inconsistency_threshold: 0.7
+  redaction_detection: true
+  format_anomaly_threshold: 0.6
+  duplicate_detection: true
+
+# Output settings
+output:
+  include_evidence_links: true
+  include_entity_graph: true
+  include_timeline: true
+  max_summary_length: 500
+
+# Storage
+storage_path: "./data/document_whisperer"

@@ -1,0 +1,25 @@
+agent_name: fact_check_sentinel
+version: "1.0.0"
+description: "Verify claims with transparent evidence linking"
+
+log_level: INFO
+
+# Verification sources (open only)
+verification_sources:
+  - crossref
+  - openalex
+  - wikidata
+  - open_factcheck_databases
+
+# Verdict thresholds
+thresholds:
+  supported: 0.75
+  partially_supported: 0.5
+  insufficient_evidence: 0.25
+  
+# Confidence calibration
+calibration:
+  min_sources: 2
+  high_confidence_threshold: 0.8
+  
+storage_path: "./data/fact_check_sentinel"

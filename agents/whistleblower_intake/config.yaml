@@ -1,0 +1,32 @@
+agent_name: whistleblower_intake
+version: "1.0.0"
+description: "Secure whistleblower tip intake with encryption and metadata protection"
+
+log_level: INFO
+
+# Security settings
+security:
+  encrypt_by_default: true
+  strip_metadata_by_default: true
+  retention_days: 365
+  secure_delete_after_archive: false
+
+# Content analysis
+content_analysis:
+  auto_categorize: true
+  extract_entities: false  # Disabled for source protection
+  priority_keywords:
+    critical: ["imminent", "danger", "life-threatening", "ongoing fraud"]
+    high: ["corruption", "cover-up", "systematic", "evidence"]
+    medium: ["concern", "irregularity", "questionable"]
+
+# Storage
+storage:
+  path: "./secure_intake"
+  encrypted_storage: true
+  backup_enabled: false  # Backups may compromise security
+
+# Verification
+verification:
+  hash_algorithm: "sha256"
+  provide_receipt_code: true

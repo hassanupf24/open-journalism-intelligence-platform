@@ -1,0 +1,26 @@
+agent_name: beat_monitor
+version: "1.0.0"
+description: "Rule-based alerting on government feeds and regulatory changes"
+
+log_level: INFO
+
+# Monitored sources
+sources:
+  - federal_register
+  - court_listener
+  - sec_edgar
+  - congress_api
+
+# Alert rules
+rules:
+  keyword_match:
+    enabled: true
+  entity_mention:
+    enabled: true
+  document_type:
+    enabled: true
+
+# Check intervals (seconds)
+check_interval: 3600
+
+storage_path: "./data/beat_monitor"

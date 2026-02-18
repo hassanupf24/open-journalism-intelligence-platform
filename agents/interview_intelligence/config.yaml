@@ -1,0 +1,32 @@
+agent_name: interview_intelligence
+version: "1.0.0"
+description: "Prepare thorough interview briefs with timeline reconstruction and contradiction detection"
+
+log_level: INFO
+
+# Question generation
+questions:
+  max_per_topic: 5
+  include_follow_ups: true
+  max_follow_ups_per_question: 3
+  prioritize_accountability: true
+
+# Timeline reconstruction
+timeline:
+  extract_dates: true
+  verify_against_public_records: true
+  max_events: 50
+
+# Contradiction detection
+contradictions:
+  semantic_threshold: 0.6
+  check_dates: true
+  check_claims: true
+
+# Output
+output:
+  include_timeline: true
+  include_evidence_links: true
+  include_question_rationale: true
+
+storage_path: "./data/interview_intelligence"

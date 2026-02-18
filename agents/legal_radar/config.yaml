@@ -1,0 +1,35 @@
+agent_name: legal_radar
+version: "1.0.0"
+description: "Monitor court dockets, legal filings, and regulatory actions"
+
+log_level: INFO
+
+data_sources:
+  - court_listener
+  - public_court_records
+  - regulatory_filings
+
+monitoring:
+  check_interval_hours: 6
+  max_cases_per_query: 50
+  include_related_cases: true
+
+case_types:
+  - civil
+  - criminal
+  - regulatory
+  - environmental
+
+scoring:
+  relevance_weights:
+    entity_match: 0.40
+    case_type_match: 0.20
+    recency: 0.20
+    significance: 0.20
+
+output:
+  include_evidence_links: true
+  include_trends: true
+  max_updates_per_report: 50
+
+storage_path: "./data/legal_radar"

@@ -1,0 +1,28 @@
+agent_name: context_memory
+version: "1.0.0"
+description: "Persistent knowledge graph for cross-investigation context"
+
+log_level: INFO
+
+memory:
+  max_entries_per_investigation: 1000
+  auto_link_threshold: 0.7
+  dedup_threshold: 0.95
+
+search:
+  fuzzy_matching: true
+  semantic_search: true
+  max_results: 25
+
+storage:
+  backend: "sqlite"
+  path: "./data/context_memory"
+  auto_save: true
+
+auto_capture:
+  enabled: true
+  capture_from_agents:
+    - source_scout
+    - fact_check_sentinel
+    - document_whisperer
+    - money_trail

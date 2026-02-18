@@ -1,0 +1,39 @@
+agent_name: money_trail
+version: "1.0.0"
+description: "Follow financial connections and ownership networks using open corporate data"
+
+log_level: INFO
+
+# Data sources (open corporate registries)
+data_sources:
+  - opencorporates
+  - sec_edgar
+  - public_records
+
+# Network analysis settings
+network:
+  max_traversal_depth: 5
+  min_ownership_threshold: 0.05
+  include_indirect_ownership: true
+  max_entities_per_query: 100
+
+# Scoring weights
+scoring:
+  ownership_confidence: 0.30
+  data_recency: 0.20
+  source_reliability: 0.25
+  corroboration_count: 0.25
+
+# Entity resolution
+entity_resolution:
+  fuzzy_match_threshold: 0.85
+  jurisdiction_aware: true
+
+# Output settings
+output:
+  include_mermaid_diagrams: true
+  include_evidence_links: true
+  max_chain_depth: 10
+
+# Storage
+storage_path: "./data/money_trail"

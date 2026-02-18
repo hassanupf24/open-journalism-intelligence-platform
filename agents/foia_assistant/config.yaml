@@ -1,0 +1,36 @@
+agent_name: foia_assistant
+version: "1.0.0"
+description: "Manage FOIA requests end-to-end"
+
+log_level: INFO
+
+# Request templates by jurisdiction
+templates:
+  federal:
+    statute: "Freedom of Information Act, 5 U.S.C. § 552"
+    response_days: 20
+    appeal_days: 90
+  state:
+    default_response_days: 10
+  local:
+    default_response_days: 5
+
+# Lifecycle states
+states:
+  - draft
+  - submitted
+  - acknowledged
+  - processing
+  - partial_response
+  - complete
+  - appealed
+  - closed
+
+# Deadline tracking
+deadlines:
+  initial_response_federal: 20
+  initial_response_state: 10
+  appeal_deadline: 90
+  follow_up_interval: 14
+
+storage_path: "./data/foia_assistant"

@@ -1,0 +1,69 @@
+agent_name: source_scout
+version: "1.0.0"
+description: "Discover, vet, and rank credible human sources for journalists"
+
+# Logging configuration
+log_level: INFO
+
+# Data sources (open APIs only)
+data_sources:
+  - crossref
+  - openalex
+
+# API configuration
+api_config:
+  crossref:
+    mailto: "ojip@example.org"
+    rate_limit_per_second: 10.0
+    timeout_seconds: 30.0
+  openalex:
+    mailto: "ojip@example.org"
+    rate_limit_per_second: 10.0
+    timeout_seconds: 30.0
+
+# Scoring weights (transparent, additive model)
+scoring_weights:
+  # Expertise dimension
+  publication_count: 0.15
+  h_index: 0.20
+  domain_expertise: 0.15
+  
+  # Track record dimension
+  correction_rate: -0.10
+  retraction_count: -0.20
+  citation_growth: 0.10
+  
+  # Institutional dimension
+  institution_rank: 0.10
+  affiliation_stability: 0.05
+  
+  # Impact dimension
+  total_citations: 0.10
+  citation_diversity: 0.05
+  
+  # Recency dimension
+  recent_activity: 0.05
+  last_publication_age: -0.05
+
+# Relevance scoring weights
+relevance_weights:
+  semantic_similarity: 0.35
+  keyword_overlap: 0.25
+  topical_alignment: 0.25
+  recency: 0.10
+  title_match: 0.05
+
+# Minimum thresholds
+thresholds:
+  min_publications: 3
+  min_citations: 5
+  min_confidence: 0.3
+
+# Output settings
+output:
+  max_results: 50
+  include_evidence_links: true
+  include_score_breakdown: true
+
+# Storage
+storage_path: "./data/source_scout"
